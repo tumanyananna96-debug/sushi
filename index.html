@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="hy" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMPERIA SUSHI | Պրեմիում Սուշի և Առաքում</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Noto Sans Armenian & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Armenian"', 'sans-serif'],
+                        serif: ['"Playfair Display"', '"Noto Sans Armenian"', 'serif'],
+                    },
+                    colors: {
+                        obsidian: '#0A0A0C',
+                        charcoal: '#121216',
+                        carddark: '#17171E',
+                        gold: {
+                            200: '#F3E5AB',
+                            300: '#F3D078',
+                            400: '#E5B84B',
+                            500: '#D4AF37',
+                            600: '#B59020',
+                        },
+                        crimson: {
+                            500: '#EF4444',
+                            600: '#DC2626',
+                            700: '#B91C1C',
+                        }
+                    },
+                    animation: {
+                        'marquee': 'marquee 34s linear infinite',
+                        'float': 'float 4.5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #0A0A0C; }
+        ::-webkit-scrollbar-thumb { background: #2A2A35; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+
+        /* Subtle Seigaiha wave pattern */
+        .bg-seigaiha {
+            background-color: #0A0A0C;
+            background-image:
+                radial-gradient(circle at 100% 150%, #0A0A0C 24%, #13131A 25%, #13131A 28%, #0A0A0C 29%, #0A0A0C 36%, #13131A 36%, #13131A 40%, transparent 40%, transparent),
+                radial-gradient(circle at 0 150%, #0A0A0C 24%, #13131A 25%, #13131A 28%, #0A0A0C 29%, #0A0A0C 36%, #13131A 36%, #13131A 40%, transparent 40%, transparent),
+                radial-gradient(circle at 50% 100%, #13131A 10%, #0A0A0C 11%, #0A0A0C 23%, #13131A 24%, #13131A 30%, #0A0A0C 31%, #0A0A0C 43%, #13131A 44%, #13131A 50%, #0A0A0C 51%, #0A0A0C 63%, #13131A 64%, #13131A 71%, transparent 71%, transparent);
+            background-size: 80px 40px;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA8214 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card {
+            background: linear-gradient(160deg, rgba(25, 25, 34, 0.94) 0%, rgba(15, 15, 20, 0.98) 100%);
+            backdrop-filter: blur(16px);
+        }
+
+        .card-hover-glow:hover {
+            box-shadow: 0 18px 40px -12px rgba(212, 175, 55, 0.25);
+            border-color: rgba(212, 175, 55, 0.45);
+        }
+
+        .marquee-wrapper:hover .animate-marquee {
+            animation-play-state: paused;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-obsidian text-gray-100 font-sans antialiased selection:bg-gold-500 selection:text-black overflow-x-hidden">
+
+    <!-- 1. TOP MARQUEE BANNER -->
+    <div class="bg-gradient-to-r from-crimson-700 via-crimson-600 to-crimson-700 text-white py-2.5 overflow-hidden border-b border-gold-500/30 relative z-50 marquee-wrapper shadow-lg">
+        <div class="flex whitespace-nowrap w-max animate-marquee" id="marquee-track"></div>
+    </div>
+
+    <!-- 2. CLEAN STICKY HEADER (NO VISIBLE ADMIN BUTTON) -->
+    <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-xl border-b border-white/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Brand Logo -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-charcoal to-black border border-gold-500/45 flex items-center justify-center relative overflow-hidden shadow-lg group-hover:border-gold-400 transition">
+                        <svg viewBox="0 0 64 64" class="w-8 h-8">
+                            <circle cx="32" cy="26" r="13" fill="#DC2626" />
+                            <path d="M22 14 L26 20 L32 12 L38 20 L42 14" fill="none" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M8 44 Q 20 34, 32 44 T 56 44" fill="none" stroke="#D4AF37" stroke-width="3.5" stroke-linecap="round"/>
+                            <path d="M12 52 Q 24 44, 36 52 T 54 50" fill="none" stroke="#F3E5AB" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-extrabold tracking-wider gold-gradient-text block leading-none">IMPERIA</span>
+                        <span class="text-[11px] tracking-[0.35em] text-gray-400 font-semibold uppercase block mt-0.5">SUSHI</span>
+                    </div>
+                </a>
+
+                <!-- Navigation -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium">
+                    <a href="#hero" class="text-gray-300 hover:text-gold-400 transition py-2">Գլխավոր</a>
+                    <a href="#menu" class="text-gray-300 hover:text-gold-400 transition py-2">Մենյու</a>
+                    <a href="#advantages" class="text-gray-300 hover:text-gold-400 transition py-2">Առավելություններ</a>
+                    <a href="#social-gallery" class="text-gray-300 hover:text-gold-400 transition py-2">Պատկերասրահ</a>
+                    <a href="#contacts" class="text-gray-300 hover:text-gold-400 transition py-2">Կոնտակտներ</a>
+                </nav>
+
+                <!-- Phone & Cart Button -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <a id="header-phone-link" href="tel:+37496589875" class="flex items-center gap-2 text-xs font-bold text-gold-200 bg-gold-500/10 hover:bg-gold-500/20 border border-gold-500/35 px-3.5 py-2.5 rounded-xl transition">
+                        <i class="fa-solid fa-phone text-gold-400"></i>
+                        <span id="header-phone-text" class="hidden sm:inline">+37496589875</span>
+                    </a>
+
+                    <button onclick="toggleCart(true)" class="relative flex items-center gap-2.5 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-black font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg shadow-gold-500/20 transition transform active:scale-95">
+                        <i class="fa-solid fa-bag-shopping text-base"></i>
+                        <span class="hidden sm:inline">Զամբյուղ</span>
+                        <span id="cart-count-badge" class="bg-black text-gold-400 text-xs font-extrabold px-2 py-0.5 rounded-lg">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. HERO SECTION -->
+    <section id="hero" class="relative bg-seigaiha overflow-hidden border-b border-white/10">
+        <div class="absolute -top-24 left-1/4 w-[450px] h-[450px] bg-crimson-600/15 rounded-full blur-[130px] pointer-events-none"></div>
+        <div class="absolute -bottom-24 right-1/4 w-[450px] h-[450px] bg-gold-500/15 rounded-full blur-[130px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                <!-- Left Split -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-crimson-600/15 border border-crimson-500/40 text-gold-200 text-xs font-extrabold tracking-wider uppercase shadow-md">
+                        <span class="w-2 h-2 rounded-full bg-crimson-500 animate-ping"></span>
+                        <span>ՊՐԵՄԻՈՒՄ ՍՈՒՇԻ ԵՎ ՌՈԼԵՐ ԵՐԵՎԱՆՈՒՄ</span>
+                    </div>
+
+                    <h1 id="hero-headline" class="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.15] text-white">
+                        Իսկական ճապոնական <span class="gold-gradient-text">համի կայսրություն</span>
+                    </h1>
+
+                    <p id="hero-subtitle" class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+                        Թարմ սաղմոն, նուրբ սերուցքային պանիր և առատ +40 կտոր նվեր՝ յուրաքանչյուր Luxe սեթի հետ։
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-black font-extrabold text-base shadow-xl shadow-gold-500/20 transition flex items-center justify-center gap-2.5">
+                            <span>Դիտել Մենյուն</span>
+                            <i class="fa-solid fa-utensils"></i>
+                        </a>
+                        <button onclick="quickAddById('luxe-39'); toggleCart(true);" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-crimson-600 to-crimson-700 hover:from-crimson-500 hover:to-crimson-600 text-white font-bold text-base shadow-xl shadow-crimson-600/25 transition flex items-center justify-center gap-2.5">
+                            <span>Պատվիրել Հիմա</span>
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </button>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-6 border-t border-white/10 max-w-xl mx-auto lg:mx-0">
+                        <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/5">
+                            <div class="text-lg sm:text-2xl font-black text-gold-400">100%</div>
+                            <div class="text-[11px] sm:text-xs text-gray-400 mt-0.5">Թարմ սաղմոն</div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/5">
+                            <div class="text-lg sm:text-2xl font-black text-crimson-500">40+40</div>
+                            <div class="text-[11px] sm:text-xs text-gray-400 mt-0.5">Նվեր ակցիա</div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/5">
+                            <div class="text-lg sm:text-2xl font-black text-white">35-50 ր</div>
+                            <div class="text-[11px] sm:text-xs text-gray-400 mt-0.5">Արագ առաքում</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Showcase Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md animate-float">
+                        <div class="absolute -inset-2.5 bg-gradient-to-tr from-crimson-600 via-gold-500 to-crimson-600 rounded-3xl blur-xl opacity-35"></div>
+                        <div class="relative glass-card border border-gold-500/40 rounded-3xl overflow-hidden shadow-2xl">
+                            <div class="relative aspect-[4/5] bg-obsidian flex items-center justify-center overflow-hidden">
+                                <img id="hero-showcase-img" src="" alt="Սեթ Luxe 39 — Imperia Sushi" class="w-full h-full object-cover object-center">
+
+                                <div class="absolute top-4 left-4 bg-crimson-600 text-white text-xs font-black px-3.5 py-1.5 rounded-xl shadow-lg border border-white/20 flex items-center gap-1.5">
+                                    <span>🎁 40 + 40 ԿՏՈՐ ՆՎԵՐ</span>
+                                </div>
+                                <div class="absolute top-4 right-4 bg-black/80 backdrop-blur-md text-gold-300 text-xs font-bold px-3 py-1.5 rounded-xl border border-gold-500/40">
+                                    80 կտոր
+                                </div>
+                            </div>
+
+                            <div class="p-6 bg-gradient-to-b from-carddark to-obsidian">
+                                <div class="flex items-center justify-between gap-3">
+                                    <div>
+                                        <span class="text-[11px] uppercase tracking-[0.2em] text-gold-400 font-bold">Ամենապահանջված Սեթը</span>
+                                        <h3 class="text-2xl font-extrabold text-white mt-0.5">Սեթ Luxe 39</h3>
+                                        <p class="text-xs text-gray-400 mt-1">40 կտոր + 40 կտոր նվեր • Ֆիրմային տուփով</p>
+                                    </div>
+                                    <div class="text-right shrink-0">
+                                        <span class="text-2xl font-black text-gold-400 block">17,900 ֏</span>
+                                    </div>
+                                </div>
+                                <button onclick="quickAddById('luxe-39')" class="mt-5 w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-black font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-lg">
+                                    <i class="fa-solid fa-plus"></i> Ավելացնել զամբյուղ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. MENU SECTION -->
+    <main id="menu" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+            <div>
+                <span class="text-gold-400 text-xs font-bold uppercase tracking-[0.25em]">IMPERIA COLLECTION</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">Imperia Sushi-ի Մենյուն</h2>
+                <p class="text-sm text-gray-400 mt-1.5">Պատրաստվում է պատվերը գրանցելուց անմիջապես հետո՝ թարմ ծովամթերքով</p>
+            </div>
+
+            <!-- Live Search -->
+            <div class="relative w-full lg:w-80">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                <input type="text" id="menu-search-input" oninput="handleMenuSearch(this.value)" placeholder="Որոնել սեթ, ռոլ կամ բաղադրիչ..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-carddark border border-white/15 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-500">
+            </div>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2.5 mb-10" id="category-filters">
+            <button onclick="filterMenu('all')" data-cat="all" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gold-500 text-black shadow-md transition">
+                Բոլորը (<span id="count-all">11</span>)
+            </button>
+            <button onclick="filterMenu('sets')" data-cat="sets" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-carddark text-gray-300 hover:text-white border border-white/10 transition">
+                🎁 Սեթեր 40+40 Նվեր
+            </button>
+            <button onclick="filterMenu('hot_burger')" data-cat="hot_burger" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-carddark text-gray-300 hover:text-white border border-white/10 transition">
+                🔥 Տաք Ռոլեր և Բուրգեր
+            </button>
+            <button onclick="filterMenu('classic')" data-cat="classic" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-carddark text-gray-300 hover:text-white border border-white/10 transition">
+                🍣 Կլասիկ Ռոլեր
+            </button>
+        </div>
+
+        <!-- Menu Grid -->
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"></div>
+
+    </main>
+
+    <!-- 5. ADVANTAGES SECTION -->
+    <section id="advantages" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-card border border-white/10 rounded-3xl p-7 space-y-3 hover:border-gold-500/40 transition">
+                <div class="w-12 h-12 rounded-2xl bg-gold-500/15 text-gold-400 flex items-center justify-center text-xl border border-gold-500/30">
+                    <i class="fa-solid fa-fish-fins"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-white">Բացառապես Թարմ Բաղադրիչներ</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">Օգտագործում ենք միայն բարձրորակ սաղմոն, նուրբ սերուցքային պանիր, թարմ ավոկադո և ֆիրմային ունագի սոուսներ։</p>
+            </div>
+
+            <div class="glass-card border border-white/10 rounded-3xl p-7 space-y-3 hover:border-crimson-500/40 transition">
+                <div class="w-12 h-12 rounded-2xl bg-crimson-600/20 text-crimson-400 flex items-center justify-center text-xl border border-crimson-500/30">
+                    <i class="fa-solid fa-gift"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-white">40 + 40 Կտոր Նվեր Ակցիա</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">Յուրաքանչյուր Luxe սեթ պատվիրելիս ստանում եք ևս 40 կտոր համեղ ռոլեր որպես նվեր՝ ընդհանուր 80 կտոր։</p>
+            </div>
+
+            <div class="glass-card border border-white/10 rounded-3xl p-7 space-y-3 hover:border-gold-500/40 transition">
+                <div class="w-12 h-12 rounded-2xl bg-gold-500/15 text-gold-400 flex items-center justify-center text-xl border border-gold-500/30">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-white">Արագ և Խնամքով Առաքում</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">Հատուկ ֆիրմային տուփերով առաքում Երևանում։ 15,000 ֏-ից բարձր պատվերների դեպքում՝ անվճար։</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. INSTAGRAM & FACEBOOK GALLERY SECTION -->
+    <section id="social-gallery" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="text-gold-400 text-xs font-bold uppercase tracking-[0.25em]">@IMPERIA_.SUSHI</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Մեր Instagram և Facebook Էջերից</h2>
+                <p class="text-sm text-gray-400 mt-1">Ֆիրմային սեթերի և ուտեստների պատկերասրահ</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <a id="gallery-ig-btn" href="https://www.instagram.com/imperia_.sushi/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#833ab4]/30 via-[#fd1d1d]/30 to-[#fcb045]/30 border border-pink-500/40 hover:border-pink-400 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+                    <i class="fa-brands fa-instagram text-pink-400 text-base"></i>
+                    <span>Instagram</span>
+                </a>
+                <a id="gallery-fb-btn" href="https://www.facebook.com/profile.php?id=61550528676617&locale=hy_AM" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-blue-600/20 border border-blue-500/40 hover:border-blue-400 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+                    <i class="fa-brands fa-facebook text-blue-400 text-base"></i>
+                    <span>Facebook</span>
+                </a>
+            </div>
+        </div>
+
+        <div id="social-gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4"></div>
+    </section>
+
+    <!-- 7. FOOTER & CONTACTS -->
+    <footer id="contacts" class="bg-charcoal border-t border-white/10 pt-14 pb-24 sm:pb-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+
+                <!-- Brand Info -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-black border border-gold-500/45 flex items-center justify-center">
+                            <svg viewBox="0 0 64 64" class="w-7 h-7">
+                                <circle cx="32" cy="26" r="13" fill="#DC2626" />
+                                <path d="M8 44 Q 20 34, 32 44 T 56 44" fill="none" stroke="#D4AF37" stroke-width="3.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <span class="font-serif text-xl font-extrabold gold-gradient-text tracking-wider">IMPERIA SUSHI</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Իսկական ճապոնական համի կայսրություն Երևանում։ Թարմ սաղմոն, ֆիրմային ռոլեր և առատ +40 կտոր նվեր՝ Luxe սեթերի հետ։
+                    </p>
+                    <div class="space-y-2 text-xs text-gray-300">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-regular fa-clock text-gold-400"></i>
+                            <span>Աշխատանքային ժամեր՝ <strong id="footer-working-hours">Ամեն օր՝ 11:00 - 00:00</strong></span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-truck-fast text-crimson-500"></i>
+                            <span>Անվճար առաքում <strong id="footer-free-threshold">15,000 ֏</strong>-ից բարձր պատվերների դեպքում</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Direct Contact -->
+                <div class="space-y-4">
+                    <h4 class="text-white font-bold text-base uppercase tracking-wider">Կոնտակտային Տվյալներ</h4>
+                    <a id="footer-phone-link" href="tel:+37496589875" class="flex items-center gap-3.5 p-4 rounded-2xl bg-carddark border border-white/10 hover:border-gold-500/45 transition group">
+                        <div class="w-11 h-11 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center group-hover:bg-gold-500 group-hover:text-black transition">
+                            <i class="fa-solid fa-phone text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-gray-400 block">Հեռախոսահամար / Արագ Պատվեր</span>
+                            <span id="footer-phone-text" class="text-base sm:text-lg font-extrabold text-white">+37496589875</span>
+                        </div>
+                    </a>
+                    <div class="flex items-center gap-2.5 text-sm text-gray-400">
+                        <i class="fa-solid fa-location-dot text-crimson-500"></i>
+                        <span>ք․ Երևան — Առաքում ամբողջ քաղաքում</span>
+                    </div>
+                </div>
+
+                <!-- Social Media -->
+                <div class="space-y-4">
+                    <h4 class="text-white font-bold text-base uppercase tracking-wider">Մենք Սոց․ Ցանցերում</h4>
+                    <div class="flex flex-col gap-3">
+                        <a id="footer-ig-link" href="https://www.instagram.com/imperia_.sushi/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-gradient-to-r from-[#833ab4]/20 via-[#fd1d1d]/20 to-[#fcb045]/20 border border-white/10 hover:border-pink-500/50 transition">
+                            <i class="fa-brands fa-instagram text-2xl text-pink-400"></i>
+                            <div>
+                                <span class="text-sm font-bold text-white block">Instagram</span>
+                                <span class="text-xs text-gray-400">https://www.instagram.com/imperia_.sushi/</span>
+                            </div>
+                        </a>
+                        <a id="footer-fb-link" href="https://www.facebook.com/profile.php?id=61550528676617&locale=hy_AM" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-blue-600/15 border border-white/10 hover:border-blue-500/50 transition">
+                            <i class="fa-brands fa-facebook text-2xl text-blue-400"></i>
+                            <div>
+                                <span class="text-sm font-bold text-white block">Facebook</span>
+                                <span class="text-xs text-gray-400">Imperia Sushi Official</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Secret 5-Click Trigger -->
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p id="secret-copyright-trigger" class="select-none cursor-default">© 2026 Imperia Sushi. Բոլոր իրավունքները պաշտպանված են։</p>
+                <span class="text-gray-600">Պրեմիում սուշի և ռոլեր Երևանում</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 8. CART & CHECKOUT DRAWER -->
+    <div id="cart-drawer-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-charcoal border-l border-white/15 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+
+        <div class="p-5 border-b border-white/10 flex items-center justify-between bg-obsidian">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-bag-shopping text-gold-400 text-xl"></i>
+                <h3 class="text-lg font-extrabold text-white">Ձեր Զամբյուղը</h3>
+            </div>
+            <button onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-gray-300 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="free-delivery-banner" class="px-5 py-3 bg-obsidian/90 border-b border-white/10">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+                <span id="delivery-progress-label" class="text-gray-300 font-medium">Ավելացրեք 15,000 ֏ անվճար առաքման համար</span>
+                <span id="delivery-progress-pct" class="text-gold-400 font-bold">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                <div id="delivery-progress-bar" class="h-full bg-gradient-to-r from-gold-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-5 space-y-6">
+            <div id="cart-items-container" class="space-y-3"></div>
+
+            <form id="checkout-form" onsubmit="submitOrder(event)" class="hidden space-y-4 pt-4 border-t border-white/10">
+                <h4 class="text-sm font-bold text-gold-400 uppercase tracking-wider">Պատվերի Գրանցում</h4>
+
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">Անուն *</label>
+                    <input type="text" id="order-name" required placeholder="Ձեր անունը" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-gold-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">Հեռախոսահամար *</label>
+                    <input type="tel" id="order-phone" required placeholder="+37496589875" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-gold-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">Առաքման հասցե *</label>
+                    <input type="text" id="order-address" required placeholder="Փողոց, շենք, բնակարան" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-gold-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">Վճարման եղանակ</label>
+                    <select id="order-payment" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-gold-500">
+                        <option value="Կանխիկ">💵 Կանխիկ</option>
+                        <option value="Idram">📱 Idram</option>
+                        <option value="Telcell">📲 Telcell</option>
+                        <option value="Քարտով">💳 Քարտով</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">Մեկնաբանություն / Նշումներ</label>
+                    <textarea id="order-note" rows="2" placeholder="Փայտիկների քանակ, մուտքի կոդ և այլն..." class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-gold-500"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-crimson-600 to-crimson-700 hover:from-crimson-500 hover:to-crimson-600 text-white font-extrabold text-sm shadow-lg transition">
+                    Հաստատել Պատվերը
+                </button>
+            </form>
+
+            <div id="order-success-box" class="hidden p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/35 text-center space-y-3">
+                <div class="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto text-2xl">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h4 class="text-lg font-extrabold text-white">Շնորհակալություն։ Պատվերը Գրանցված է</h4>
+                <p class="text-xs text-gray-300">Պատվերի կոդը՝ <strong id="confirmed-order-code" class="text-gold-400 text-sm">#IMP-1001</strong></p>
+                <p class="text-xs text-gray-400">Մեր օպերատորը մի քանի րոպեից կզանգահարի Ձեզ պատվերը հաստատելու համար։</p>
+                <button onclick="resetOrderSuccess()" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white">
+                    Փակել
+                </button>
+            </div>
+        </div>
+
+        <div id="cart-footer" class="p-5 border-t border-white/10 bg-obsidian hidden space-y-1.5">
+            <div class="flex items-center justify-between text-xs text-gray-400">
+                <span>Պատվերի արժեք՝</span>
+                <span id="cart-subtotal-price">0 ֏</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-gray-400">
+                <span>Առաքում՝</span>
+                <span id="delivery-fee-text" class="text-emerald-400 font-semibold">Անվճար</span>
+            </div>
+            <div class="flex items-center justify-between text-lg font-black text-white pt-1 border-t border-white/10">
+                <span>Ընդամենը՝</span>
+                <span id="cart-total-price" class="text-gold-400">0 ֏</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- 9. FLOATING LIVE CHAT WIDGET -->
+    <div class="fixed bottom-5 right-5 z-40">
+        <div id="chat-window" class="hidden mb-3 w-[340px] sm:w-[385px] bg-charcoal border border-gold-500/45 rounded-3xl shadow-2xl overflow-hidden flex flex-col">
+            <div class="bg-gradient-to-r from-obsidian via-[#1E1713] to-obsidian p-4 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <div class="w-10 h-10 rounded-full bg-crimson-600 flex items-center justify-center text-white text-lg shadow">🍣</div>
+                        <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-obsidian"></span>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-white">Imperia Sushi Աջակցություն</h4>
+                        <span class="text-[11px] text-emerald-400 block">Ավտոմատ օգնական և Մենեջեր</span>
+                    </div>
+                </div>
+                <button onclick="toggleChatWidget()" class="text-gray-400 hover:text-white p-1.5">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="chat-messages" class="h-72 overflow-y-auto p-4 space-y-3 bg-obsidian/80 text-sm"></div>
+
+            <div class="px-3 py-2 bg-charcoal border-t border-white/5 flex gap-1.5 overflow-x-auto no-scrollbar">
+                <button onclick="sendQuickChat('Ի՞նչ արժեն 40+40 նվեր սեթերը')" class="shrink-0 text-[11px] bg-white/5 hover:bg-gold-500/20 text-gold-300 border border-gold-500/25 px-2.5 py-1 rounded-full transition">🎁 40+40 Սեթեր</button>
+                <button onclick="sendQuickChat('Առաքման պայմաններն ու գինը')" class="shrink-0 text-[11px] bg-white/5 hover:bg-gold-500/20 text-gold-300 border border-gold-500/25 px-2.5 py-1 rounded-full transition">🚗 Առաքում</button>
+                <button onclick="sendQuickChat('Աշխատանքային ժամեր և կապ')" class="shrink-0 text-[11px] bg-white/5 hover:bg-gold-500/20 text-gold-300 border border-gold-500/25 px-2.5 py-1 rounded-full transition">⏰ Ժամեր</button>
+            </div>
+
+            <form onsubmit="handleUserChatSubmit(event)" class="p-3 bg-charcoal border-t border-white/10 flex items-center gap-2">
+                <input type="text" id="chat-input" placeholder="Գրեք Ձեր հարցը..." class="flex-1 bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-gold-500">
+                <button type="submit" class="w-10 h-10 rounded-xl bg-gold-500 hover:bg-gold-400 text-black flex items-center justify-center font-bold transition shrink-0">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+
+        <button onclick="toggleChatWidget()" class="relative ml-auto flex items-center gap-2.5 bg-gradient-to-r from-crimson-600 to-crimson-700 hover:from-crimson-500 hover:to-crimson-600 text-white px-5 py-3.5 rounded-full shadow-2xl shadow-crimson-600/40 border border-white/15 transition transform hover:scale-105">
+            <i class="fa-solid fa-comment-dots text-xl"></i>
+            <span class="font-bold text-sm hidden sm:inline">Առցանց Չատ</span>
+            <span id="chat-unread-badge" class="hidden absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-gold-500 text-black text-xs font-black flex items-center justify-center shadow-lg">0</span>
+        </button>
+    </div>
+
+    <!-- 10. HIDDEN ADMIN PANEL MODAL -->
+    <div id="admin-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-charcoal border border-gold-500/35 rounded-3xl w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+
+            <div class="p-5 bg-obsidian border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-white">Imperia Sushi — Կառավարման Վահանակ</h3>
+                        <p id="storage-mode-indicator" class="text-xs text-gray-400">Մենյուի, պատվերների, հաղորդագրությունների և կայքի կառավարում</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-gray-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Password Login -->
+            <div id="admin-login-view" class="p-8 sm:p-12 flex flex-col items-center justify-center text-center space-y-5 my-auto">
+                <div class="w-16 h-16 rounded-2xl bg-gold-500/15 text-gold-400 flex items-center justify-center text-2xl border border-gold-500/30">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-white">Մուտք Ադմինի Վահանակ</h4>
+                    <p class="text-xs text-gray-400 mt-1">Մուտքագրեք գաղտնաբառը՝ կայքը խմբագրելու համար</p>
+                </div>
+                <form onsubmit="verifyAdminPassword(event)" class="w-full max-w-xs space-y-3">
+                    <input type="password" id="admin-pass-input" required placeholder="Գաղտնաբառ..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-center text-sm focus:outline-none focus:border-gold-500">
+                    <p id="admin-login-error" class="text-xs text-crimson-500 hidden">Սխալ գաղտնաբառ։ Կրկին փորձեք։</p>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-black font-extrabold text-sm transition">
+                        Մուտք Գործել
+                    </button>
+                </form>
+            </div>
+
+            <!-- Authenticated Dashboard -->
+            <div id="admin-dashboard-view" class="hidden flex-1 flex flex-col overflow-hidden">
+                <div class="flex overflow-x-auto border-b border-white/10 bg-obsidian/70 px-4 gap-2">
+                    <button onclick="switchAdminTab('settings')" data-tab="settings" class="admin-tab-btn px-4 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-gold-500 text-gold-400 whitespace-nowrap">
+                        ⚙️ Կարգավորումներ
+                    </button>
+                    <button onclick="switchAdminTab('menu')" data-tab="menu" class="admin-tab-btn px-4 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-gray-400 hover:text-white whitespace-nowrap">
+                        🍣 Մենյու և Նկարներ
+                    </button>
+                    <button onclick="switchAdminTab('orders')" data-tab="orders" class="admin-tab-btn px-4 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-gray-400 hover:text-white whitespace-nowrap">
+                        📦 Պատվերներ (<span id="admin-orders-count">0</span>)
+                    </button>
+                    <button onclick="switchAdminTab('chat')" data-tab="chat" class="admin-tab-btn px-4 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-gray-400 hover:text-white whitespace-nowrap">
+                        💬 Հաղորդագրություններ (<span id="admin-chat-count">0</span>)
+                    </button>
+                </div>
+
+                <div class="flex-1 overflow-y-auto p-5 sm:p-6">
+
+                    <!-- TAB 1: SETTINGS -->
+                    <div id="tab-settings" class="admin-tab-content space-y-5 max-w-3xl">
+                        <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-gold-500/15 via-obsidian to-obsidian border border-gold-500/40 space-y-3">
+                            <span class="text-xs font-extrabold text-gold-400 uppercase tracking-wider">🔗 Ադմինի Առանձին Մուտքի Հղում</span>
+                            <p class="text-xs text-gray-300">Այցելուների էջում ադմինի կոճակը բացակայում է։ Մուտք գործելու համար օգտագործեք այս հղումը, <code class="text-gold-300">Ctrl+Shift+A</code> կամ 5 սեղմում ներքևի հեղինակային իրավունքի տեքստի վրա։</p>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input type="text" id="direct-admin-link-display" readonly class="flex-1 px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-gold-300 text-xs font-mono focus:outline-none">
+                                <button type="button" onclick="copyDirectAdminLink()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-black font-extrabold text-xs shrink-0 transition flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-copy"></i> Պատճենել Հղումը
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1.5">Վերևի Վազող Գովազդային Տող</label>
+                            <textarea id="edit-marquee-text" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-gold-500 focus:outline-none"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1.5">Հերո Բաժնի Վերնագիր</label>
+                                <input type="text" id="edit-hero-title" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-gold-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1.5">Հեռախոսահամար</label>
+                                <input type="text" id="edit-phone" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-gold-500 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1.5">Հերո Բաժնի Ենթավերնագիր</label>
+                            <textarea id="edit-hero-subtitle" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-gold-500 focus:outline-none"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1.5">Instagram Հղում</label>
+                                <input type="url" id="edit-ig" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-gold-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1.5">Facebook Հղում</label>
+                                <input type="url" id="edit-fb" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-gold-500 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1.5">Աշխատանքային Ժամեր</label>
+                                <input type="text" id="edit-working-hours" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-gold-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1.5">Անվճար Առաքման Շեմ (֏)</label>
+                                <input type="number" id="edit-free-threshold" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-gold-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1.5">Առաքման Արժեք (֏)</label>
+                                <input type="number" id="edit-delivery-fee" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-gold-500 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-obsidian border border-gold-500/25 space-y-3">
+                            <label class="block text-xs font-bold text-gold-400 uppercase tracking-wider">🔐 Ադմինի Գաղտնաբառի Փոփոխում</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <input type="password" id="edit-admin-password" placeholder="Նոր գաղտնաբառ (նվազագույնը 4 նիշ)" class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-white/15 text-white text-sm focus:outline-none focus:border-gold-500">
+                                <button type="button" onclick="changeAdminPassword()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-gold-500 hover:text-black text-white font-bold text-xs sm:text-sm transition">
+                                    Թարմացնել Գաղտնաբառը
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <button onclick="saveSiteSettings()" class="px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-black font-extrabold text-sm transition">
+                                Պահպանել Կարգավորումները
+                            </button>
+                            <button onclick="resetToDefaultData()" class="px-4 py-3 rounded-xl bg-white/5 hover:bg-crimson-500/20 text-gray-400 hover:text-crimson-400 text-xs transition">
+                                Վերականգնել Լռելյայնը
+                            </button>
+                            <button onclick="logoutAdmin()" class="ml-auto px-4 py-3 rounded-xl bg-crimson-600/20 hover:bg-crimson-600 text-crimson-300 hover:text-white text-xs font-bold transition">
+                                Դուրս Գալ
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: MENU & IMAGE UPLOAD -->
+                    <div id="tab-menu" class="admin-tab-content hidden space-y-6">
+                        <div class="p-4 sm:p-5 rounded-2xl bg-obsidian border border-white/10 space-y-4">
+                            <h4 id="dish-form-title" class="text-sm font-bold text-gold-400 uppercase tracking-wider">+ Ավելացնել Նոր Ուտեստ Մենյուում</h4>
+                            <input type="hidden" id="edit-dish-id">
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                <input type="text" id="dish-name" placeholder="Անվանում (օր․ Tataki Syake)" class="px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/15 text-white text-sm">
+                                <select id="dish-category" class="px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/15 text-white text-sm">
+                                    <option value="sets">Սեթեր 40+40 Նվեր</option>
+                                    <option value="hot_burger">Տաք Ռոլեր և Բուրգեր</option>
+                                    <option value="classic">Կլասիկ Ռոլեր</option>
+                                </select>
+                                <input type="text" id="dish-pieces" placeholder="Քանակ (օր․ 8 կտոր)" class="px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/15 text-white text-sm">
+                                <input type="number" id="dish-price" placeholder="Գինը դրամով (օր․ 3500)" class="px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/15 text-white text-sm">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <input type="text" id="dish-badge" placeholder="Պիտակ (օր․ 🎁 40+40 ՆՎԵՐ, 🔥 Հիթ)" class="px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/15 text-white text-sm">
+                                <div class="flex items-center gap-2">
+                                    <input type="text" id="dish-image" oninput="updateDishImagePreview(this.value)" placeholder="Նկարի հղում (https://...) կամ ներբեռնեք սարքից ->" class="flex-1 px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/15 text-white text-sm">
+                                    <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-gold-500/20 hover:bg-gold-500 text-gold-300 hover:text-black border border-gold-500/40 text-xs font-bold shrink-0 transition flex items-center gap-1.5">
+                                        <i class="fa-solid fa-camera"></i> Ընտրել Նկար
+                                        <input type="file" accept="image/*" onchange="handleDishImageUpload(event)" class="hidden">
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div id="dish-image-preview-wrap" class="hidden flex items-center gap-3 p-2.5 rounded-xl bg-charcoal border border-white/10">
+                                <img id="dish-image-preview" src="" alt="Նախադիտում" class="w-16 h-16 rounded-xl object-cover border border-gold-500/40">
+                                <div class="text-xs text-gray-300">
+                                    <p id="dish-image-status" class="font-bold text-gold-400">Նկարը սեղմված և պատրաստ է</p>
+                                    <p class="text-gray-400">Սեղմեք «Պահպանել Ուտեստը»՝ մենյուում թարմացնելու համար</p>
+                                </div>
+                            </div>
+
+                            <textarea id="dish-desc" rows="2" placeholder="Բաղադրություն..." class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/15 text-white text-sm"></textarea>
+
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button onclick="saveMenuItem()" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-black font-extrabold text-sm transition">
+                                    Պահպանել Ուտեստը
+                                </button>
+                                <button onclick="clearDishForm()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 text-xs">
+                                    Մաքրել
+                                </button>
+                                <span id="menu-save-feedback" class="text-xs text-emerald-400 font-semibold ml-2"></span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5" id="admin-menu-list"></div>
+                    </div>
+
+                    <!-- TAB 3: ORDERS -->
+                    <div id="tab-orders" class="admin-tab-content hidden space-y-4">
+                        <h4 class="text-base font-bold text-white">Ստացված Պատվերներ</h4>
+                        <div id="admin-orders-list" class="space-y-3"></div>
+                    </div>
+
+                    <!-- TAB 4: LIVE CHAT MESSAGES -->
+                    <div id="tab-chat" class="admin-tab-content hidden space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h4 class="text-base font-bold text-white">Հաճախորդների Հաղորդագրություններ և Չատ</h4>
+                            <button type="button" onclick="clearChatHistory()" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-crimson-600/20 text-gray-400 hover:text-crimson-300 text-xs transition">
+                                Մաքրել պատմությունը
+                            </button>
+                        </div>
+                        <div id="admin-chat-history" class="h-72 overflow-y-auto p-4 rounded-2xl bg-obsidian border border-white/10 space-y-3"></div>
+                        <form onsubmit="sendAdminChatReply(event)" class="flex gap-2">
+                            <input type="text" id="admin-chat-input" required placeholder="Գրեք մենեջերի պատասխանը հաճախորդին..." class="flex-1 px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:border-gold-500 focus:outline-none">
+                            <button type="submit" class="px-6 py-3 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white font-bold text-sm transition">
+                                Ուղարկել
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toast-container" class="fixed top-24 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+    <!-- APPLICATION SCRIPT -->
+    <script>
+        // =========================================================================
+        // 1. SELF-CONTAINED CANVAS ARTWORK GENERATOR (ZERO BROKEN IMAGES)
+        // =========================================================================
+        const ARTWORK_CACHE = {};
+
+        function createSushiArtworkDataUrl(themeKey, titleText, subtitleText, tagText) {
+            if (ARTWORK_CACHE[themeKey]) {
+                return ARTWORK_CACHE[themeKey];
+            }
+
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = 640;
+                canvas.height = 640;
+                const ctx = canvas.getContext('2d');
+
+                const palettes = {
+                    tataki: { bg1: '#181312', bg2: '#09090B', accent: '#EF4444', gold: '#F3D078', piece: '#F59E0B', crust: '#92400E' },
+                    luxe39: { bg1: '#1A150B', bg2: '#09090B', accent: '#D4AF37', gold: '#F3E5AB', piece: '#FB7185', crust: '#EA580C' },
+                    luxe37: { bg1: '#191012', bg2: '#09090B', accent: '#E11D48', gold: '#F3D078', piece: '#F97316', crust: '#B45309' },
+                    luxe36: { bg1: '#15141C', bg2: '#09090B', accent: '#F59E0B', gold: '#FDE68A', piece: '#F43F5E', crust: '#D97706' },
+                    kani:   { bg1: '#1C140E', bg2: '#09090B', accent: '#F97316', gold: '#F3E5AB', piece: '#FDA4AF', crust: '#C2410C' },
+                    phil:   { bg1: '#111820', bg2: '#09090B', accent: '#FB7185', gold: '#F3D078', piece: '#F87171', crust: '#E5E7EB' },
+                    unagi:  { bg1: '#19140E', bg2: '#09090B', accent: '#D4AF37', gold: '#F3E5AB', piece: '#78350F', crust: '#B45309' },
+                    cali:   { bg1: '#101A14', bg2: '#09090B', accent: '#34D399', gold: '#F3D078', piece: '#FB7185', crust: '#4ADE80' },
+                    dragon: { bg1: '#1C170B', bg2: '#09090B', accent: '#EAB308', gold: '#FEF08A', piece: '#F59E0B', crust: '#CA8A04' },
+                    ebi:    { bg1: '#1A1114', bg2: '#09090B', accent: '#F43F5E', gold: '#F3D078', piece: '#FDA4AF', crust: '#D97706' },
+                    tuna:   { bg1: '#1B1014', bg2: '#09090B', accent: '#DC2626', gold: '#F3D078', piece: '#E11D48', crust: '#991B1B' }
+                };
+
+                const pal = palettes[themeKey] || palettes.luxe39;
+
+                // Dark luxury radial background
+                const grad = ctx.createRadialGradient(320, 270, 40, 320, 320, 420);
+                grad.addColorStop(0, pal.bg1);
+                grad.addColorStop(1, pal.bg2);
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, 640, 640);
+
+                // Subtle golden frame
+                ctx.strokeStyle = 'rgba(212, 175, 55, 0.24)';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(24, 24, 592, 592);
+
+                // Slate serving plate
+                ctx.fillStyle = '#141419';
+                ctx.beginPath();
+                ctx.roundRect(85, 115, 470, 310, 34);
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Draw sushi pieces arranged nicely on plate
+                const count = themeKey.startsWith('luxe') ? 8 : 5;
+                const startX = count === 8 ? 165 : 155;
+                const gapX = count === 8 ? 98 : 82;
+
+                for (let i = 0; i < count; i++) {
+                    const row = count === 8 ? Math.floor(i / 4) : 0;
+                    const col = count === 8 ? (i % 4) : i;
+                    const cx = startX + col * gapX;
+                    const cy = count === 8 ? (210 + row * 125) : (270 + (i % 2 === 0 ? -12 : 12));
+
+                    // Shadow
+                    ctx.fillStyle = 'rgba(0,0,0,0.55)';
+                    ctx.beginPath();
+                    ctx.ellipse(cx, cy + 22, 34, 15, 0, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Roll body
+                    ctx.fillStyle = pal.crust;
+                    ctx.beginPath();
+                    ctx.ellipse(cx, cy, 34, 28, -0.15, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Cream / rice center ring
+                    ctx.fillStyle = '#F9FAFB';
+                    ctx.beginPath();
+                    ctx.ellipse(cx, cy - 4, 23, 17, -0.15, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Salmon / topping slice
+                    ctx.fillStyle = pal.piece;
+                    ctx.beginPath();
+                    ctx.ellipse(cx, cy - 7, 17, 11, -0.15, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Tobiko / sauce accent dot
+                    ctx.fillStyle = pal.accent;
+                    ctx.beginPath();
+                    ctx.arc(cx + 4, cy - 8, 4.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Bottom caption banner inside canvas
+                ctx.fillStyle = 'rgba(10, 10, 12, 0.88)';
+                ctx.fillRect(24, 462, 592, 154);
+
+                ctx.fillStyle = pal.gold;
+                ctx.font = 'bold 16px "Noto Sans Armenian", sans-serif';
+                ctx.fillText(tagText || 'IMPERIA SUSHI', 48, 498);
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = 'bold 30px "Noto Sans Armenian", sans-serif';
+                ctx.fillText(titleText, 48, 538);
+
+                ctx.fillStyle = '#D1D5DB';
+                ctx.font = '17px "Noto Sans Armenian", sans-serif';
+                ctx.fillText(subtitleText.slice(0, 56), 48, 574);
+
+                const url = canvas.toDataURL('image/jpeg', 0.82);
+                ARTWORK_CACHE[themeKey] = url;
+                return url;
+            } catch (err) {
+                return '';
+            }
+        }
+
+        // =========================================================================
+        // 2. DEFAULT SETTINGS & MENU (5 REAL ITEMS + CLASSIC & HOT ROLLS)
+        // =========================================================================
+        const DEFAULT_SETTINGS = {
+            marqueeText: "🔥 ՀԱՏՈՒԿ ԱՌԱՋԱՐԿ․ Պատվիրեք Luxe սեթեր և ստացեք +40 ԿՏՈՐ ՆՎԵՐ 🎁 | Անվճար առաքում 15,000 ֏-ից բարձր պատվերների դեպքում | Հեռ․՝ +37496589875",
+            heroTitle: "Իսկական ճապոնական համի կայսրություն",
+            heroSubtitle: "Թարմ սաղմոն, նուրբ սերուցքային պանիր և առատ +40 կտոր նվեր՝ յուրաքանչյուր Luxe սեթի հետ։",
+            phone: "+37496589875",
+            instagram: "https://www.instagram.com/imperia_.sushi/",
+            facebook: "https://www.facebook.com/profile.php?id=61550528676617&locale=hy_AM",
+            workingHours: "Ամեն օր՝ 11:00 - 00:00",
+            freeDeliveryThreshold: 15000,
+            deliveryFee: 1000
+        };
+
+        const DEFAULT_MENU = [
+            {
+                id: "tataki-syake",
+                name: "Tataki Syake",
+                category: "hot_burger",
+                pieces: "5 կտոր",
+                price: 3500,
+                badge: "🔥 Ֆիրմային Հիթ",
+                image: createSushiArtworkDataUrl("tataki", "Tataki Syake", "Սերուցքային պանիր, սաղմոն, ունագի սոուս, տոբիկո, քունջութ", "5 ԿՏՈՐ • 3,500 ֏"),
+                description: "Սերուցքային պանիր, սաղմոն, ունագի սոուս, տոբիկո, սև և սպիտակ քունջութ։"
+            },
+            {
+                id: "luxe-39",
+                name: "Սեթ Luxe 39 (40 + 40 կտոր նվեր)",
+                category: "sets",
+                pieces: "80 կտոր (40+40 նվեր)",
+                price: 17900,
+                badge: "🎁 40 + 40 ՆՎԵՐ",
+                image: createSushiArtworkDataUrl("luxe39", "Սեթ Luxe 39", "Սաղմոնով ռոլեր, տոբիկոյով ու խավիարով գունկաններ և տաք ռոլեր", "80 ԿՏՈՐ • 17,900 ֏"),
+                description: "40 կտոր + 40 կտոր նվեր՝ սաղմոնով ռոլեր, տոբիկոյով և խավիարով գունկաններ/ռոլեր, թխված տաք ռոլեր։"
+            },
+            {
+                id: "luxe-37",
+                name: "Սեթ Luxe 37 (40 + 40 կտոր նվեր)",
+                category: "sets",
+                pieces: "80 կտոր (40+40 նվեր)",
+                price: 13900,
+                badge: "🎁 40 + 40 ՆՎԵՐ",
+                image: createSushiArtworkDataUrl("luxe37", "Սեթ Luxe 37", "Թխված տեմպուրա ռոլեր, սաղմոնով և խավիարով ռոլեր, սոուսներ", "80 ԿՏՈՐ • 13,900 ֏"),
+                description: "40 կտոր + 40 կտոր նվեր՝ թխված տեմպուրա ռոլեր, սաղմոնով և խավիարով ռոլեր, ֆիրմային սոուսներ։"
+            },
+            {
+                id: "luxe-36",
+                name: "Սեթ Luxe 36 (40 + 40 կտոր նվեր)",
+                category: "sets",
+                pieces: "80 կտոր (40+40 նվեր)",
+                price: 16900,
+                badge: "🎁 40 + 40 ՆՎԵՐ",
+                image: createSushiArtworkDataUrl("luxe36", "Սեթ Luxe 36", "Տոնական մեծ սեթ խավիարով, սաղմոնով և տաք ռոլերով", "80 ԿՏՈՐ • 16,900 ֏"),
+                description: "40 կտոր + 40 կտոր նվեր՝ տոնական մեծ սեթ խավիարով, սաղմոնով և տաք ռոլերով։"
+            },
+            {
+                id: "kani-burger",
+                name: "Kani Burger",
+                category: "hot_burger",
+                pieces: "2 կես",
+                price: 2900,
+                badge: "🍔 Սուշի Բուրգեր",
+                image: createSushiArtworkDataUrl("kani", "Kani Burger", "Սերուցքային պանիր, չեդդեր պանիր, վարունգ, կրաբ, մասագո", "2 ԿԵՍ • 2,900 ֏"),
+                description: "Սերուցքային պանիր, չեդդեր պանիր, վարունգ, ծովախեցգետնի ձողիկներ, մասագո, ֆիրմային սոուսներ։"
+            },
+            {
+                id: "philadelphia-classic",
+                name: "Ֆիլադելֆիա Կլասիկ",
+                category: "classic",
+                pieces: "8 կտոր",
+                price: 3200,
+                badge: "⭐ Կլասիկ",
+                image: createSushiArtworkDataUrl("phil", "Ֆիլադելֆիա Կլասիկ", "Թարմ սաղմոն, նուրբ սերուցքային պանիր, վարունգ, ավոկադո", "8 ԿՏՈՐ • 3,200 ֏"),
+                description: "Թարմ նորվեգական սաղմոն, սերուցքային պանիր, թարմ վարունգ և կանաչ ավոկադո։"
+            },
+            {
+                id: "philadelphia-unagi",
+                name: "Ֆիլադելֆիա Լյուքս Ունագիով",
+                category: "classic",
+                pieces: "8 կտոր",
+                price: 3800,
+                badge: "👑 Լյուքս",
+                image: createSushiArtworkDataUrl("unagi", "Ֆիլադելֆիա Ունագիով", "Սաղմոն, ապխտած օձաձուկ (ունագի), սերուցքային պանիր, ունագի սոուս", "8 ԿՏՈՐ • 3,800 ֏"),
+                description: "Սաղմոն և ապխտած օձաձուկ՝ սերուցքային պանիրով, քունջութով և ֆիրմային ունագի սոուսով։"
+            },
+            {
+                id: "california-salmon",
+                name: "Կալիֆորնիա Սաղմոնով",
+                category: "classic",
+                pieces: "8 կտոր",
+                price: 3000,
+                badge: "🍣 Կլասիկ",
+                image: createSushiArtworkDataUrl("cali", "Կալիֆորնիա Սաղմոնով", "Սաղմոն, ավոկադո, վարունգ, նարնջագույն տոբիկո խավիար", "8 ԿՏՈՐ • 3,000 ֏"),
+                description: "Նուրբ սաղմոն, ավոկադո, թարմ վարունգ և տոբիկո խավիար՝ հավասարակշռված համով։"
+            },
+            {
+                id: "golden-dragon",
+                name: "Դրակոն Ոսկե",
+                category: "hot_burger",
+                pieces: "8 կտոր",
+                price: 3600,
+                badge: "🔥 Տաք Ռոլ",
+                image: createSushiArtworkDataUrl("dragon", "Դրակոն Ոսկե", "Ոսկեգույն տեմպուրա կեղև, սաղմոն, սերուցքային պանիր, սոուս", "8 ԿՏՈՐ • 3,600 ֏"),
+                description: "Խրթխրթան ոսկեգույն ռոլ՝ սաղմոնով, սերուցքային պանիրով և ֆիրմային սոուսով։"
+            },
+            {
+                id: "tempura-ebi",
+                name: "Տեմպուրա Էբի",
+                category: "hot_burger",
+                pieces: "8 կտոր",
+                price: 3100,
+                badge: "🔥 Տաք Ռոլ",
+                image: createSushiArtworkDataUrl("ebi", "Տեմպուրա Էբի", "Ծովախեցգետին, սերուցքային պանիր, վարունգ, տաք տեմպուրա", "8 ԿՏՈՐ • 3,100 ֏"),
+                description: "Տաք տեմպուրա ռոլ՝ ծովախեցգետնով, սերուցքային պանիրով և վարունգով։"
+            },
+            {
+                id: "spicy-tuna",
+                name: "Սփայսի Թունա",
+                category: "classic",
+                pieces: "8 կտոր",
+                price: 3300,
+                badge: "🌶️ Սփայսի",
+                image: createSushiArtworkDataUrl("tuna", "Սփայսի Թունա", "Թունա ձուկ, կծու սփայսի սոուս, վարունգ, կանաչ սոխ", "8 ԿՏՈՐ • 3,300 ֏"),
+                description: "Թունա ձկնով ռոլ՝ թեթև կծու ֆիրմային սփայսի սոուսով և թարմ վարունգով։"
+            }
+        ];
+
+        // =========================================================================
+        // 3. RESILIENT STORAGE LAYER (MEMORY + LOCALSTORAGE WITH SAFE FALLBACK)
+        // =========================================================================
+        const MEMORY_STORE = {
+            settings: null,
+            menu: null,
+            cart: null,
+            orders: null,
+            chat: null,
+            adminPass: null
+        };
+
+        let storageAvailable = true;
+
+        function readStore(key, fallbackValue) {
+            const mem = MEMORY_STORE[key];
+            if (mem !== null && mem !== undefined) {
+                return JSON.parse(JSON.stringify(mem));
+            }
+            try {
+                const raw = window.localStorage.getItem('imperia_v5_' + key);
+                if (raw !== null) {
+                    const parsed = JSON.parse(raw);
+                    MEMORY_STORE[key] = parsed;
+                    return JSON.parse(JSON.stringify(parsed));
+                }
+            } catch (err) {
+                storageAvailable = false;
+            }
+            MEMORY_STORE[key] = JSON.parse(JSON.stringify(fallbackValue));
+            return JSON.parse(JSON.stringify(fallbackValue));
+        }
+
+        function writeStore(key, value) {
+            MEMORY_STORE[key] = JSON.parse(JSON.stringify(value));
+            try {
+                window.localStorage.setItem('imperia_v5_' + key, JSON.stringify(value));
+                storageAvailable = true;
+                return true;
+            } catch (err) {
+                storageAvailable = false;
+                return false;
+            }
+        }
+
+        function removeStore(key) {
+            MEMORY_STORE[key] = null;
+            try {
+                window.localStorage.removeItem('imperia_v5_' + key);
+            } catch (err) {
+                storageAvailable = false;
+            }
+        }
+
+        // Initialize state
+        let siteSettings = readStore('settings', DEFAULT_SETTINGS);
+        let menuItems = readStore('menu', DEFAULT_MENU);
+        let cart = readStore('cart', []);
+        let orders = readStore('orders', []);
+        let chatMessages = readStore('chat', [
+            {
+                id: 1,
+                sender: 'bot',
+                author: 'Imperia Բոտ',
+                text: 'Բարև Ձեզ 🍣։ Բարի գալուստ Imperia Sushi։ Հարցրեք մեր 40+40 նվեր սեթերի, Tataki Syake-ի, Kani Burger-ի կամ առաքման մասին — մենեջերը նույնպես շուտով կմիանա։',
+                time: getCurrentTime()
+            }
+        ]);
+        let adminPassword = readStore('adminPass', 'imperia2026');
+
+        // Ensure every menu item always has a valid image source
+        menuItems = menuItems.map((item, idx) => {
+            if (!item.image || !item.image.trim()) {
+                return {
+                    ...item,
+                    image: createSushiArtworkDataUrl(
+                        'luxe' + (36 + (idx % 4)),
+                        item.name,
+                        item.description || 'Imperia Sushi',
+                        item.pieces || ''
+                    )
+                };
+            }
+            return item;
+        });
+        writeStore('menu', menuItems);
+
+        let currentCategory = 'all';
+        let searchQuery = '';
+        let unreadChatCount = 0;
+        let isAdminAuthenticated = false;
+
+        // =========================================================================
+        // 4. UTILITIES & TOASTS
+        // =========================================================================
+        function getCurrentTime() {
+            return new Date().toLocaleTimeString('hy-AM', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function formatPrice(num) {
+            return Number(num || 0).toLocaleString('en-US') + ' ֏';
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'success' ? 'bg-charcoal border-gold-500 text-white' : 'bg-crimson-700 border-crimson-400 text-white';
+            toast.className = `${bgClass} border px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 transition-all duration-300`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check text-gold-400' : 'fa-circle-exclamation'}"></i> <span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(20px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // =========================================================================
+        // 5. RENDER SETTINGS, HERO, MENU & GALLERY
+        // =========================================================================
+        function applySiteSettings() {
+            const track = document.getElementById('marquee-track');
+            const chunk = `<span class="mx-8 text-xs sm:text-sm font-bold tracking-wide">${siteSettings.marqueeText}</span>`;
+            track.innerHTML = chunk + chunk + chunk + chunk;
+
+            document.getElementById('hero-headline').innerHTML = siteSettings.heroTitle.includes('համի կայսրություն')
+                ? siteSettings.heroTitle.replace('համի կայսրություն', '<span class="gold-gradient-text">համի կայսրություն</span>')
+                : siteSettings.heroTitle;
+            document.getElementById('hero-subtitle').textContent = siteSettings.heroSubtitle;
+
+            const heroImg = document.getElementById('hero-showcase-img');
+            const luxe39 = menuItems.find(m => m.id === 'luxe-39') || menuItems[0];
+            if (heroImg && luxe39) {
+                heroImg.src = luxe39.image;
+            }
+
+            const cleanPhone = siteSettings.phone.replace(/\s+/g, '');
+            document.getElementById('header-phone-text').textContent = siteSettings.phone;
+            document.getElementById('header-phone-link').href = `tel:${cleanPhone}`;
+            document.getElementById('footer-phone-text').textContent = siteSettings.phone;
+            document.getElementById('footer-phone-link').href = `tel:${cleanPhone}`;
+            document.getElementById('footer-ig-link').href = siteSettings.instagram;
+            document.getElementById('footer-fb-link').href = siteSettings.facebook;
+            document.getElementById('gallery-ig-btn').href = siteSettings.instagram;
+            document.getElementById('gallery-fb-btn').href = siteSettings.facebook;
+            document.getElementById('footer-working-hours').textContent = siteSettings.workingHours;
+            document.getElementById('footer-free-threshold').textContent = formatPrice(siteSettings.freeDeliveryThreshold);
+        }
+
+        function filterMenu(category) {
+            currentCategory = category;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gold-500 text-black shadow-md transition';
+                } else {
+                    btn.className = 'cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-carddark text-gray-300 hover:text-white border border-white/10 transition';
+                }
+            });
+            renderMenu();
+        }
+
+        function handleMenuSearch(val) {
+            searchQuery = val.trim().toLowerCase();
+            renderMenu();
+        }
+
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            document.getElementById('count-all').textContent = menuItems.length;
+
+            const filtered = menuItems.filter(item => {
+                const matchesCat = currentCategory === 'all' || item.category === currentCategory;
+                const matchesSearch = !searchQuery ||
+                    item.name.toLowerCase().includes(searchQuery) ||
+                    (item.description || '').toLowerCase().includes(searchQuery);
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-14 text-gray-400">Տվյալ որոնմամբ ուտեստ չի գտնվել։</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => {
+                const inCart = cart.find(c => c.id === item.id);
+                const qty = inCart ? inCart.qty : 0;
+
+                return `
+                    <article class="glass-card border border-white/10 rounded-3xl overflow-hidden flex flex-col card-hover-glow transition duration-300 group">
+                        <div class="relative aspect-square bg-obsidian overflow-hidden">
+                            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
+                            ${item.badge ? `
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-xl text-[11px] font-extrabold shadow-lg ${item.category === 'sets' ? 'bg-crimson-600 text-white' : 'bg-black/80 backdrop-blur-md text-gold-300 border border-gold-500/40'}">
+                                    ${item.badge}
+                                </span>
+                            ` : ''}
+                            ${item.pieces ? `
+                                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/85 backdrop-blur-md text-[11px] font-semibold text-gray-200 border border-white/10">
+                                    ${item.pieces}
+                                </span>
+                            ` : ''}
+                        </div>
+
+                        <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                            <div>
+                                <h3 class="text-lg font-extrabold text-white group-hover:text-gold-300 transition">${item.name}</h3>
+                                <p class="text-xs sm:text-[13px] text-gray-300 mt-1.5 leading-relaxed">${item.description || ''}</p>
+                            </div>
+
+                            <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+                                <span class="text-xl font-black text-gold-400">${formatPrice(item.price)}</span>
+
+                                ${qty === 0 ? `
+                                    <button onclick="quickAddById('${item.id}')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-gold-500 text-white hover:text-black font-bold text-xs sm:text-sm transition flex items-center gap-1.5">
+                                        <i class="fa-solid fa-plus"></i> Ավելացնել զամբյուղ
+                                    </button>
+                                ` : `
+                                    <div class="flex items-center gap-2 bg-obsidian border border-gold-500/40 rounded-xl p-1">
+                                        <button onclick="updateCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-crimson-600 text-white font-bold text-xs flex items-center justify-center transition">-</button>
+                                        <span class="w-6 text-center text-sm font-extrabold text-gold-400">${qty}</span>
+                                        <button onclick="updateCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-gold-500 hover:bg-gold-400 text-black font-bold text-xs flex items-center justify-center transition">+</button>
+                                    </div>
+                                `}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderSocialGallery() {
+            const gallery = document.getElementById('social-gallery-grid');
+            if (!gallery) return;
+            const featured = menuItems.slice(0, 5);
+            gallery.innerHTML = featured.map((item, idx) => `
+                <a href="${siteSettings.instagram}" target="_blank" rel="noopener noreferrer" class="${idx === 4 ? 'col-span-2 sm:col-span-1' : ''} group relative aspect-square rounded-2xl overflow-hidden border border-white/10 hover:border-gold-500/50 bg-obsidian shadow-lg">
+                    <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-3">
+                        <span class="text-xs font-bold text-white truncate">${item.name} • ${formatPrice(item.price)}</span>
+                    </div>
+                </a>
+            `).join('');
+        }
+
+        // =========================================================================
+        // 6. CART & ORDER CHECKOUT
+        // =========================================================================
+        function toggleCart(forceState) {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-drawer-backdrop');
+            const isOpen = !drawer.classList.contains('translate-x-full');
+            const shouldOpen = forceState !== undefined ? forceState : !isOpen;
+
+            if (shouldOpen) {
+                drawer.classList.remove('translate-x-full');
+                backdrop.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        function quickAddById(id) {
+            const item = menuItems.find(m => m.id === id);
+            if (!item) return;
+            const existing = cart.find(c => c.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
+            }
+            saveCart();
+            showToast(`«${item.name}» ավելացվեց զամբյուղում`);
+        }
+
+        function updateCartQty(id, delta) {
+            const idx = cart.findIndex(c => c.id === id);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            saveCart();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(c => c.id !== id);
+            saveCart();
+        }
+
+        function saveCart() {
+            writeStore('cart', cart);
+            updateCartUI();
+            renderMenu();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+            const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const threshold = Number(siteSettings.freeDeliveryThreshold) || 15000;
+            const fee = Number(siteSettings.deliveryFee) || 1000;
+            const isFree = subtotal >= threshold;
+            const deliveryCost = subtotal === 0 ? 0 : (isFree ? 0 : fee);
+            const total = subtotal + deliveryCost;
+
+            document.getElementById('cart-count-badge').textContent = totalQty;
+
+            const pct = Math.min(100, Math.round((subtotal / threshold) * 100));
+            document.getElementById('delivery-progress-bar').style.width = pct + '%';
+            document.getElementById('delivery-progress-pct').textContent = pct + '%';
+            document.getElementById('delivery-progress-label').textContent = isFree
+                ? '🎉 Շնորհավորում ենք։ Առաքումն ԱՆՎՃԱՐ է'
+                : `Ավելացրեք ևս ${formatPrice(threshold - subtotal)} անվճար առաքման համար`;
+
+            const container = document.getElementById('cart-items-container');
+            const form = document.getElementById('checkout-form');
+            const footer = document.getElementById('cart-footer');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 space-y-3">
+                        <div class="w-16 h-16 rounded-full bg-white/5 text-gray-500 flex items-center justify-center mx-auto text-2xl">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <p class="text-sm text-gray-400">Ձեր զամբյուղը դեռ դատարկ է</p>
+                        <button onclick="toggleCart(false)" class="px-5 py-2.5 rounded-xl bg-gold-500 text-black font-bold text-xs">
+                            Անցնել Մենյու
+                        </button>
+                    </div>
+                `;
+                form.classList.add('hidden');
+                footer.classList.add('hidden');
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-obsidian border border-white/10">
+                    <div class="min-w-0">
+                        <h4 class="text-sm font-bold text-white truncate">${item.name}</h4>
+                        <span class="text-xs text-gold-400 font-semibold">${formatPrice(item.price)}</span>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="updateCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-crimson-600 text-white text-xs font-bold">-</button>
+                        <span class="w-5 text-center text-xs font-extrabold text-white">${item.qty}</span>
+                        <button onclick="updateCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-gold-500 text-black text-xs font-bold">+</button>
+                        <button onclick="removeFromCart('${item.id}')" class="ml-1 text-gray-500 hover:text-crimson-500 text-xs">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            form.classList.remove('hidden');
+            footer.classList.remove('hidden');
+
+            document.getElementById('cart-subtotal-price').textContent = formatPrice(subtotal);
+            document.getElementById('delivery-fee-text').textContent = isFree ? 'Անվճար (0 ֏)' : formatPrice(fee);
+            document.getElementById('delivery-fee-text').className = isFree ? 'text-emerald-400 font-bold' : 'text-gray-300 font-semibold';
+            document.getElementById('cart-total-price').textContent = formatPrice(total);
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            if (cart.length === 0) return;
+
+            const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const threshold = Number(siteSettings.freeDeliveryThreshold) || 15000;
+            const fee = Number(siteSettings.deliveryFee) || 1000;
+            const total = subtotal >= threshold ? subtotal : subtotal + fee;
+            const orderCode = '#IMP-' + Math.floor(1000 + Math.random() * 9000);
+
+            const newOrder = {
+                id: orderCode,
+                customerName: document.getElementById('order-name').value.trim(),
+                phone: document.getElementById('order-phone').value.trim(),
+                address: document.getElementById('order-address').value.trim(),
+                payment: document.getElementById('order-payment').value,
+                note: document.getElementById('order-note').value.trim(),
+                items: JSON.parse(JSON.stringify(cart)),
+                total: total,
+                status: 'Նոր',
+                time: new Date().toLocaleString('hy-AM')
+            };
+
+            orders.unshift(newOrder);
+            writeStore('orders', orders);
+
+            cart = [];
+            saveCart();
+
+            document.getElementById('confirmed-order-code').textContent = orderCode;
+            document.getElementById('order-success-box').classList.remove('hidden');
+            document.getElementById('checkout-form').reset();
+            renderAdminOrders();
+            updateAdminBadges();
+            showToast(`Պատվեր ${orderCode} հաջողությամբ գրանցվեց։`);
+        }
+
+        function resetOrderSuccess() {
+            document.getElementById('order-success-box').classList.add('hidden');
+            toggleCart(false);
+        }
+
+        // =========================================================================
+        // 7. LIVE CHAT, AUTO-REPLY BOT & ADMIN INBOX SYNC
+        // =========================================================================
+        function toggleChatWidget() {
+            const win = document.getElementById('chat-window');
+            win.classList.toggle('hidden');
+            if (!win.classList.contains('hidden')) {
+                unreadChatCount = 0;
+                updateUnreadChatBadge();
+                renderChatMessages();
+            }
+        }
+
+        function updateUnreadChatBadge() {
+            const badge = document.getElementById('chat-unread-badge');
+            if (unreadChatCount > 0) {
+                badge.textContent = unreadChatCount;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function renderChatMessages() {
+            const feed = document.getElementById('chat-messages');
+            feed.innerHTML = chatMessages.map(msg => {
+                const isUser = msg.sender === 'user';
+                const isAdmin = msg.sender === 'admin';
+                return `
+                    <div class="flex flex-col ${isUser ? 'items-end' : 'items-start'}">
+                        <span class="text-[10px] text-gray-400 mb-1 px-1">
+                            ${isUser ? 'Դուք' : (isAdmin ? '👑 Imperia Sushi (Մենեջեր)' : '🤖 Imperia Բոտ')} • ${msg.time}
+                        </span>
+                        <div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm leading-relaxed ${
+                            isUser
+                                ? 'bg-gold-500 text-black font-semibold rounded-br-sm'
+                                : (isAdmin
+                                    ? 'bg-crimson-600/30 border border-crimson-500/50 text-white rounded-bl-sm'
+                                    : 'bg-carddark border border-white/10 text-gray-200 rounded-bl-sm')
+                        }">
+                            ${msg.text}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            feed.scrollTop = feed.scrollHeight;
+            renderAdminChat();
+        }
+
+        function getSmartBotReply(text) {
+            const t = text.toLowerCase();
+            if (t.includes('սեթ') || t.includes('նվեր') || t.includes('40') || t.includes('luxe')) {
+                return `🎁 Մեր հատուկ ակցիայով Luxe 37 (13,900֏), Luxe 36 (16,900֏) և Luxe 39 (17,900֏) սեթերը պատվիրելիս ստանում եք +40 կտոր ՆՎԵՐ (ընդհանուր 80 կտոր)։ Ձեր հաղորդագրությունը փոխանցված է մենեջերին։`;
+            }
+            if (t.includes('առաք') || t.includes('գին') || t.includes('անվճար')) {
+                return `🚗 Առաքումը գործում է Երևանում 35-50 րոպեում։ ${formatPrice(siteSettings.freeDeliveryThreshold)}-ից բարձր պատվերների դեպքում առաքումն ԱՆՎՃԱՐ է (մինչև այդ՝ ${formatPrice(siteSettings.deliveryFee)})։`;
+            }
+            if (t.includes('ժամ') || t.includes('հեռախոս') || t.includes('կապ')) {
+                return `⏰ Աշխատում ենք ${siteSettings.workingHours}։ Հեռախոսահամար՝ ${siteSettings.phone}։ Մենեջերը կպատասխանի չատում հնարավորինս արագ։`;
+            }
+            return `Շնորհակալություն Ձեր հաղորդագրության համար 🍣։ Այն գրանցվել է, և մեր մենեջերը շուտով կպատասխանի։ Շտապ կապի համար՝ ${siteSettings.phone}։`;
+        }
+
+        function sendQuickChat(text) {
+            document.getElementById('chat-input').value = text;
+            handleUserChatSubmit(new Event('submit'));
+        }
+
+        function handleUserChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            chatMessages.push({
+                id: Date.now() + Math.random(),
+                sender: 'user',
+                author: 'Այցելու',
+                text,
+                time: getCurrentTime()
+            });
+            input.value = '';
+            writeStore('chat', chatMessages);
+            renderChatMessages();
+            updateAdminBadges();
+
+            setTimeout(() => {
+                chatMessages.push({
+                    id: Date.now() + Math.random(),
+                    sender: 'bot',
+                    author: 'Imperia Բոտ',
+                    text: getSmartBotReply(text),
+                    time: getCurrentTime()
+                });
+                writeStore('chat', chatMessages);
+                renderChatMessages();
+                updateAdminBadges();
+                if (document.getElementById('chat-window').classList.contains('hidden')) {
+                    unreadChatCount++;
+                    updateUnreadChatBadge();
+                }
+            }, 600);
+        }
+
+        // =========================================================================
+        // 8. HIDDEN ADMIN ACCESS, IMAGE COMPRESSION & MANAGEMENT
+        // =========================================================================
+        function getDirectAdminUrl() {
+            const baseUrl = window.location.href.split('#')[0].split('?')[0];
+            return `${baseUrl}?admin=1#admin`;
+        }
+
+        function copyDirectAdminLink() {
+            const input = document.getElementById('direct-admin-link-display');
+            if (!input) return;
+            input.select();
+            input.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('Ադմինի առանձին մուտքի հղումը պատճենվեց');
+            } catch (err) {
+                showToast('Հղումը պատրաստ է պատճենման համար', 'error');
+            }
+        }
+
+        function openAdminModal() {
+            document.getElementById('admin-modal').classList.remove('hidden');
+            if (isAdminAuthenticated) {
+                showAdminDashboard();
+            } else {
+                document.getElementById('admin-login-view').classList.remove('hidden');
+                document.getElementById('admin-dashboard-view').classList.add('hidden');
+                setTimeout(() => document.getElementById('admin-pass-input').focus(), 100);
+            }
+        }
+
+        function closeAdminModal() {
+            document.getElementById('admin-modal').classList.add('hidden');
+            if (window.location.hash.toLowerCase() === '#admin' || window.location.search.includes('admin')) {
+                try {
+                    history.replaceState(null, '', window.location.pathname + window.location.search.replace(/[?&]?admin=1/g, '').replace(/^\?/, ''));
+                } catch (err) {}
+            }
+        }
+
+        function verifyAdminPassword(e) {
+            e.preventDefault();
+            const pass = document.getElementById('admin-pass-input').value;
+            if (pass === adminPassword) {
+                isAdminAuthenticated = true;
+                document.getElementById('admin-pass-input').value = '';
+                document.getElementById('admin-login-error').classList.add('hidden');
+                showAdminDashboard();
+            } else {
+                document.getElementById('admin-login-error').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            closeAdminModal();
+            showToast('Դուք դուրս եկաք Ադմինի վահանակից');
+        }
+
+        function changeAdminPassword() {
+            const newPassInput = document.getElementById('edit-admin-password');
+            const newPass = newPassInput.value.trim();
+            if (newPass.length < 4) {
+                showToast('Գաղտնաբառը պետք է պարունակի առնվազն 4 նիշ', 'error');
+                return;
+            }
+            adminPassword = newPass;
+            writeStore('adminPass', adminPassword);
+            newPassInput.value = '';
+            showToast('Ադմինի գաղտնաբառը հաջողությամբ թարմացվեց');
+        }
+
+        function initSecretAdminTriggers() {
+            const checkUrl = () => {
+                const params = new URLSearchParams(window.location.search);
+                if (
+                    params.has('admin') ||
+                    params.get('mode') === 'admin' ||
+                    window.location.hash.toLowerCase() === '#admin'
+                ) {
+                    openAdminModal();
+                }
+            };
+            checkUrl();
+            window.addEventListener('hashchange', checkUrl);
+
+            document.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a' || e.code === 'KeyA')) {
+                    e.preventDefault();
+                    openAdminModal();
+                }
+            });
+
+            const triggerEl = document.getElementById('secret-copyright-trigger');
+            let taps = 0;
+            let timer = null;
+            if (triggerEl) {
+                triggerEl.addEventListener('click', () => {
+                    taps++;
+                    clearTimeout(timer);
+                    if (taps >= 5) {
+                        taps = 0;
+                        openAdminModal();
+                    } else {
+                        timer = setTimeout(() => { taps = 0; }, 1500);
+                    }
+                });
+            }
+        }
+
+        function showAdminDashboard() {
+            document.getElementById('admin-login-view').classList.add('hidden');
+            document.getElementById('admin-dashboard-view').classList.remove('hidden');
+
+            document.getElementById('storage-mode-indicator').textContent = storageAvailable
+                ? 'Պահպանում՝ Հիշողություն + LocalStorage (Ակտիվ)'
+                : 'Պահպանում՝ Սեսիայի Հիշողություն (Ակտիվ՝ սահմանափակ iframe ռեժիմ)';
+
+            document.getElementById('direct-admin-link-display').value = getDirectAdminUrl();
+            document.getElementById('edit-marquee-text').value = siteSettings.marqueeText;
+            document.getElementById('edit-hero-title').value = siteSettings.heroTitle;
+            document.getElementById('edit-hero-subtitle').value = siteSettings.heroSubtitle;
+            document.getElementById('edit-phone').value = siteSettings.phone;
+            document.getElementById('edit-ig').value = siteSettings.instagram;
+            document.getElementById('edit-fb').value = siteSettings.facebook;
+            document.getElementById('edit-working-hours').value = siteSettings.workingHours;
+            document.getElementById('edit-free-threshold').value = siteSettings.freeDeliveryThreshold;
+            document.getElementById('edit-delivery-fee').value = siteSettings.deliveryFee;
+
+            renderAdminMenuList();
+            renderAdminOrders();
+            renderAdminChat();
+            updateAdminBadges();
+        }
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                btn.className = btn.dataset.tab === tabName
+                    ? 'admin-tab-btn px-4 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-gold-500 text-gold-400 whitespace-nowrap'
+                    : 'admin-tab-btn px-4 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-gray-400 hover:text-white whitespace-nowrap';
+            });
+            document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            if (tabName === 'chat') {
+                renderAdminChat();
+            }
+        }
+
+        // Compress uploaded image via offscreen canvas (max width ~700px, quality ~0.72)
+        function compressAndReadImage(file, callback) {
+            const reader = new FileReader();
+            reader.onload = (evt) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const maxWidth = 700;
+                    let w = img.width || 600;
+                    let h = img.height || 600;
+                    if (w > maxWidth) {
+                        h = Math.round((h * maxWidth) / w);
+                        w = maxWidth;
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    const compactDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+                    callback(compactDataUrl);
+                };
+                img.onerror = () => {
+                    showToast('Նկարը չհաջողվեց կարդալ, փորձեք այլ ֆայլ', 'error');
+                };
+                img.src = evt.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function updateDishImagePreview(url) {
+            const wrap = document.getElementById('dish-image-preview-wrap');
+            const img = document.getElementById('dish-image-preview');
+            if (url && url.trim()) {
+                img.src = url.trim();
+                wrap.classList.remove('hidden');
+            } else {
+                wrap.classList.add('hidden');
+            }
+        }
+
+        function handleDishImageUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            compressAndReadImage(file, (dataUrl) => {
+                document.getElementById('dish-image').value = dataUrl;
+                document.getElementById('dish-image-status').textContent = 'Նկարը սեղմված է (~700px) և պատրաստ է պահպանման';
+                updateDishImagePreview(dataUrl);
+                showToast('Նկարը սեղմվեց և պատրաստ է');
+            });
+        }
+
+        function saveMenuItem() {
+            const editId = document.getElementById('edit-dish-id').value;
+            const name = document.getElementById('dish-name').value.trim();
+            const category = document.getElementById('dish-category').value;
+            const pieces = document.getElementById('dish-pieces').value.trim() || '8 կտոր';
+            const price = Number(document.getElementById('dish-price').value);
+            const badge = document.getElementById('dish-badge').value.trim();
+            let image = document.getElementById('dish-image').value.trim();
+            const description = document.getElementById('dish-desc').value.trim();
+
+            if (!name || !price) {
+                showToast('Լրացրեք ուտեստի անվանումը և գինը', 'error');
+                return;
+            }
+
+            if (!image) {
+                image = createSushiArtworkDataUrl('custom-' + Date.now(), name, description || pieces, pieces);
+            }
+
+            if (editId) {
+                const idx = menuItems.findIndex(m => m.id === editId);
+                if (idx !== -1) {
+                    menuItems[idx] = { ...menuItems[idx], name, category, pieces, price, badge, image, description };
+                }
+                showToast(`«${name}» թարմացվեց մենյուում`);
+            } else {
+                menuItems.unshift({
+                    id: 'dish-' + Date.now(),
+                    name,
+                    category,
+                    pieces,
+                    price,
+                    badge,
+                    image,
+                    description
+                });
+                showToast(`«${name}» ավելացվեց մենյուում`);
+            }
+
+            const persisted = writeStore('menu', menuItems);
+            const feedback = document.getElementById('menu-save-feedback');
+            feedback.textContent = persisted
+                ? '✓ Պահպանված է (հիշողություն + localStorage)'
+                : '✓ Պահպանված է ընթացիկ սեսիայի հիշողությունում';
+
+            clearDishForm();
+            applySiteSettings();
+            renderMenu();
+            renderSocialGallery();
+            renderAdminMenuList();
+        }
+
+        function editDish(id) {
+            const item = menuItems.find(m => m.id === id);
+            if (!item) return;
+            document.getElementById('dish-form-title').textContent = '✏️ Խմբագրել Ուտեստը';
+            document.getElementById('edit-dish-id').value = item.id;
+            document.getElementById('dish-name').value = item.name;
+            document.getElementById('dish-category').value = item.category;
+            document.getElementById('dish-pieces').value = item.pieces || '';
+            document.getElementById('dish-price').value = item.price;
+            document.getElementById('dish-badge').value = item.badge || '';
+            document.getElementById('dish-image').value = item.image || '';
+            updateDishImagePreview(item.image || '');
+            document.getElementById('dish-desc').value = item.description || '';
+        }
+
+        function deleteDish(id) {
+            menuItems = menuItems.filter(m => m.id !== id);
+            writeStore('menu', menuItems);
+            applySiteSettings();
+            renderMenu();
+            renderSocialGallery();
+            renderAdminMenuList();
+            showToast('Ուտեստը հեռացվեց մենյուից');
+        }
+
+        function clearDishForm() {
+            document.getElementById('dish-form-title').textContent = '+ Ավելացնել Նոր Ուտեստ Մենյուում';
+            document.getElementById('edit-dish-id').value = '';
+            document.getElementById('dish-name').value = '';
+            document.getElementById('dish-pieces').value = '';
+            document.getElementById('dish-price').value = '';
+            document.getElementById('dish-badge').value = '';
+            document.getElementById('dish-image').value = '';
+            updateDishImagePreview('');
+            document.getElementById('dish-desc').value = '';
+        }
+
+        function renderAdminMenuList() {
+            const list = document.getElementById('admin-menu-list');
+            list.innerHTML = menuItems.map(item => `
+                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-obsidian border border-white/10">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-white/10">
+                        <div class="min-w-0">
+                            <h5 class="text-sm font-bold text-white truncate">${item.name} <span class="text-xs font-normal text-gray-400">(${item.pieces || ''})</span></h5>
+                            <span class="text-xs text-gold-400 font-bold">${formatPrice(item.price)}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="editDish('${item.id}')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-gold-500 hover:text-black text-xs font-semibold transition">Խմբագրել</button>
+                        <button onclick="deleteDish('${item.id}')" class="px-3 py-1.5 rounded-lg bg-crimson-500/20 hover:bg-crimson-600 text-crimson-300 hover:text-white text-xs font-semibold transition">Ջնջել</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Admin Orders
+        function renderAdminOrders() {
+            const container = document.getElementById('admin-orders-list');
+            if (!container) return;
+            if (orders.length === 0) {
+                container.innerHTML = `<p class="text-sm text-gray-400 py-6 text-center">Դեռ գրանցված պատվերներ չկան։</p>`;
+                return;
+            }
+            container.innerHTML = orders.map((order, idx) => `
+                <div class="p-4 rounded-2xl bg-obsidian border border-white/10 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
+                        <div>
+                            <span class="text-sm font-black text-gold-400">${order.id}</span>
+                            <span class="text-xs text-gray-400 ml-2">${order.time}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <select onchange="changeOrderStatus(${idx}, this.value)" class="px-3 py-1 rounded-lg bg-charcoal border border-white/15 text-xs font-bold text-white">
+                                <option value="Նոր" ${order.status === 'Նոր' ? 'selected' : ''}>🟡 Նոր</option>
+                                <option value="Պատրաստվում է" ${order.status === 'Պատրաստվում է' ? 'selected' : ''}>🔥 Պատրաստվում է</option>
+                                <option value="Առաքված է" ${order.status === 'Առաքված է' ? 'selected' : ''}>✅ Առաքված է</option>
+                            </select>
+                            <button onclick="deleteOrder(${idx})" class="px-2.5 py-1 rounded-lg bg-crimson-500/20 hover:bg-crimson-600 text-crimson-300 hover:text-white text-xs transition" title="Ջնջել պատվերը">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="text-xs text-gray-300 space-y-1">
+                        <p><strong>Հաճախորդ՝</strong> ${order.customerName} | <a href="tel:${order.phone}" class="text-gold-400 underline">${order.phone}</a></p>
+                        <p><strong>Հասցե՝</strong> ${order.address} (${order.payment})</p>
+                        ${order.note ? `<p><strong>Մեկնաբանություն՝</strong> ${order.note}</p>` : ''}
+                    </div>
+                    <div class="bg-charcoal p-2.5 rounded-xl text-xs text-gray-200 space-y-1">
+                        ${order.items.map(i => `<div class="flex justify-between"><span>${i.name} × ${i.qty}</span><span>${formatPrice(i.price * i.qty)}</span></div>`).join('')}
+                        <div class="border-t border-white/10 pt-1 mt-1 flex justify-between font-bold text-gold-400">
+                            <span>Ընդամենը՝</span>
+                            <span>${formatPrice(order.total)}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function changeOrderStatus(idx, newStatus) {
+            orders[idx].status = newStatus;
+            writeStore('orders', orders);
+            showToast(`Պատվերի կարգավիճակը փոխվեց՝ ${newStatus}`);
+        }
+
+        function deleteOrder(idx) {
+            orders.splice(idx, 1);
+            writeStore('orders', orders);
+            renderAdminOrders();
+            updateAdminBadges();
+            showToast('Պատվերը հեռացվեց');
+        }
+
+        // Admin Chat Inbox
+        function renderAdminChat() {
+            const box = document.getElementById('admin-chat-history');
+            if (!box) return;
+            if (!chatMessages.length) {
+                box.innerHTML = `<p class="text-xs text-gray-400 text-center py-6">Հաղորդագրություններ դեռ չկան։</p>`;
+                return;
+            }
+            box.innerHTML = chatMessages.map(msg => `
+                <div class="p-3 rounded-xl ${msg.sender === 'user' ? 'bg-gold-500/15 border border-gold-500/35' : 'bg-charcoal border border-white/10'}">
+                    <div class="flex justify-between text-[11px] text-gray-400 mb-1">
+                        <strong class="${msg.sender === 'user' ? 'text-gold-400' : (msg.sender === 'admin' ? 'text-crimson-400' : 'text-emerald-400')}">
+                            ${msg.sender === 'user' ? '👤 Այցելու' : (msg.sender === 'admin' ? '👑 Imperia Sushi (Մենեջեր)' : '🤖 Ավտո-բոտ')}
+                        </strong>
+                        <span>${msg.time}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-white">${msg.text}</p>
+                </div>
+            `).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function sendAdminChatReply(e) {
+            e.preventDefault();
+            const input = document.getElementById('admin-chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            chatMessages.push({
+                id: Date.now() + Math.random(),
+                sender: 'admin',
+                author: 'Imperia Sushi (Մենեջեր)',
+                text,
+                time: getCurrentTime()
+            });
+            input.value = '';
+            writeStore('chat', chatMessages);
+            renderChatMessages();
+            if (document.getElementById('chat-window').classList.contains('hidden')) {
+                unreadChatCount++;
+                updateUnreadChatBadge();
+            }
+            showToast('Մենեջերի պատասխանն ուղարկվեց');
+        }
+
+        function clearChatHistory() {
+            chatMessages = [
+                {
+                    id: Date.now(),
+                    sender: 'bot',
+                    author: 'Imperia Բոտ',
+                    text: 'Բարև Ձեզ 🍣։ Չատը թարմացվել է։ Ինչո՞վ կարող ենք օգնել։',
+                    time: getCurrentTime()
+                }
+            ];
+            writeStore('chat', chatMessages);
+            renderChatMessages();
+            updateAdminBadges();
+            showToast('Չատի պատմությունը մաքրվեց');
+        }
+
+        function saveSiteSettings() {
+            siteSettings.marqueeText = document.getElementById('edit-marquee-text').value.trim() || DEFAULT_SETTINGS.marqueeText;
+            siteSettings.heroTitle = document.getElementById('edit-hero-title').value.trim() || DEFAULT_SETTINGS.heroTitle;
+            siteSettings.heroSubtitle = document.getElementById('edit-hero-subtitle').value.trim() || DEFAULT_SETTINGS.heroSubtitle;
+            siteSettings.phone = document.getElementById('edit-phone').value.trim() || DEFAULT_SETTINGS.phone;
+            siteSettings.instagram = document.getElementById('edit-ig').value.trim() || DEFAULT_SETTINGS.instagram;
+            siteSettings.facebook = document.getElementById('edit-fb').value.trim() || DEFAULT_SETTINGS.facebook;
+            siteSettings.workingHours = document.getElementById('edit-working-hours').value.trim() || DEFAULT_SETTINGS.workingHours;
+            siteSettings.freeDeliveryThreshold = Number(document.getElementById('edit-free-threshold').value) || 15000;
+            siteSettings.deliveryFee = Number(document.getElementById('edit-delivery-fee').value) || 1000;
+
+            writeStore('settings', siteSettings);
+            applySiteSettings();
+            renderSocialGallery();
+            updateCartUI();
+            showToast('Կայքի կարգավորումները պահպանվեցին');
+        }
+
+        function resetToDefaultData() {
+            removeStore('settings');
+            removeStore('menu');
+            siteSettings = { ...DEFAULT_SETTINGS };
+            menuItems = DEFAULT_MENU.map(m => ({ ...m }));
+            writeStore('settings', siteSettings);
+            writeStore('menu', menuItems);
+            applySiteSettings();
+            renderMenu();
+            renderSocialGallery();
+            showAdminDashboard();
+            showToast('Լռելյայն մենյուն և կարգավորումները վերականգնվեցին');
+        }
+
+        function updateAdminBadges() {
+            document.getElementById('admin-orders-count').textContent = orders.length;
+            document.getElementById('admin-chat-count').textContent = chatMessages.filter(m => m.sender === 'user').length;
+        }
+
+        // =========================================================================
+        // 9. INITIALIZATION
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            applySiteSettings();
+            renderMenu();
+            renderSocialGallery();
+            updateCartUI();
+            renderChatMessages();
+            updateAdminBadges();
+            initSecretAdminTriggers();
+        });
+    </script>
+</body>
+</html>
